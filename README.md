@@ -1,53 +1,100 @@
-# Astra TW Launcher
+# Astra TW Launcher｜在 Windows 上跑繁中 AI
 
-在 Windows 上用 Claude Code 或瀏覽器操作本機的 **Qwen4 Max Astra TW v2 Q4_K_M**。使用同一個模型，可選長文讀入或 JSON 輸出。啟動器會準備 llama.cpp、尋找模型並設定本機連線。無須安裝 Python。
+用瀏覽器或 Claude Code 在自己的電腦上執行 **Qwen4 Max Astra TW v2**。這是純文字模型，可以聊天、寫作、摘要和整理資料。啟動器會準備推論引擎，不用安裝 Python 或手動貼指令。
 
-## 先下載兩個檔案
+**第一次只想聊天？** 下載下方兩個檔案，解壓縮啟動器，雙擊 `Start-Astra.cmd`。第一題輸入 **2** 並按 Enter，第二題直接按 **Enter**。瀏覽器會在模型載入後開啟。
 
-1. [下載模型 GGUF（36.08 GB）](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF/resolve/main/Astra-TW-v2-Q4_K_M.gguf)。已有這份模型就跳過，不必搬動檔案。
-2. [下載 Windows 啟動器 ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip)。選「全部解壓縮」，雙擊 **Start-Astra.cmd**，讓它和 Astra.ps1 留在同一資料夾。
+## 下載前先看
 
-**第一次使用**：先選介面，再選用途。直接按兩次 Enter 會使用 Claude Code 和長文件設定。還沒安裝 [Claude Code 原生 Windows 版](https://code.claude.com/docs/en/setup) 的人，第一題請按 **2**，用瀏覽器即可。啟動器不會幫你安裝 Claude Code 或顯卡驅動。
+- **電腦**：Windows x64、NVIDIA 顯卡與支援 CUDA 12.4 的驅動。實測使用 Windows 10、RTX 4070 SUPER 12 GB 和 64 GB 主記憶體。尚未驗證最低配備。
+- **空間**：模型所在磁碟建議預留 45 GB，系統碟另留 4 GB 給引擎與快取。
+- **網路**：第一次啟動會下載約 782 MB 的引擎檔案。只用瀏覽器可以略過 Claude Code 安裝。
 
-| 畫面 | 按 1（預設） | 按 2 |
+## 第一步　下載兩個檔案
+
+| 下載 | 下載後怎麼做 |
+|---|---|
+| [模型 GGUF（36.08 GB）](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF/resolve/main/Astra-TW-v2-Q4_K_M.gguf) | 已有 `Astra-TW-v2-Q4_K_M.gguf` 就跳過。模型可以留在原本的磁碟。 |
+| [Windows 啟動器 ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip) | 按右鍵選「全部解壓縮」。打開解壓後的資料夾，讓 `Start-Astra.cmd` 和 `Astra.ps1` 留在一起。 |
+
+若要核對啟動器 ZIP 的 SHA-256，請看[版本說明](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest)。
+
+## 第二步　雙擊 Start-Astra.cmd
+
+黑色視窗會依序問兩題。每次輸入數字後按 Enter，直接按 Enter 會選 **1**。
+
+| 畫面 | 選 1（預設） | 選 2 |
 |---|---|---|
-| 用哪個介面？ | Claude Code 本機版 | 本機網頁聊天 |
-| 要做什麼？ | 讀長文件 | 產生大量規律 JSON |
+| 第一題：用什麼介面？ | **Claude Code 本機版**，在終端操作工作資料夾 | **瀏覽器聊天**，適合第一次使用 |
+| 第二題：要做什麼？ | **長文件**，適合聊天、寫作和摘要 | **JSON 結構化輸出**，適合把多筆資料整理成固定欄位 |
 
-Claude Code 模式會請你選工作資料夾。第一次建議選空白資料夾，確認工具要求的權限後再允許讀寫。啟動器依序尋找同資料夾、上次選擇的位置、使用者的 Downloads 資料夾，找不到就會請你選模型。只支援上方指定的 GGUF。
+- **選 Claude Code**：先安裝 [Windows 原生版 Claude Code](https://code.claude.com/docs/en/setup)。選完兩題後，指定允許它操作的工作資料夾。第一次建議選空白資料夾，再逐次確認工具要求的權限。
+- **看到選檔視窗**：選第一步下載的 `.gguf` 檔。啟動器會記住位置。若已自動找到模型，就不會跳出選檔視窗。
 
-等模型載入後可試問「十二乘七是多少？只回答數字」。Claude Code 輸入 /exit 結束，瀏覽器模式回到終端按 Enter 停止。若直接關掉終端，請確認工作管理員中對應的 llama-server 已經退出。
+## 第三步　試問一句話
 
-## 這台電腦適合嗎？
+首次驗證整個模型可能需要幾分鐘。等視窗顯示「本機服務」和網址，請保持視窗開啟。
 
-測試環境為 Windows 10 x64、RTX 4070 SUPER 12 GB、64 GB RAM、Claude Code 2.1.212。需要支援 CUDA 12.4 的 NVIDIA 驅動、Windows PowerShell 5.1、系統內建 curl.exe 及可執行本機腳本的環境。其他硬體未驗證。建議模型所在磁碟先預留 45 GB，系統碟另留 4 GB 供引擎與快取使用。
+> 十二乘七是多少？只回答數字。
 
-| 設定 | 專家快取 | 批次 / 微批次 | 實測 |
-|---|---:|---:|---|
-| 長文件 | 3 GiB | 8192 / 8192 | 讀入 16,676 tokens 約 7.79 秒 |
-| JSON | 5 GiB | 2048 / 512 | MTP 預測上限 3，生成約 132–134 tokens/s |
+看到 **84** 表示這次問答成功。兩種用途共用同一個模型，想換設定時先停止服務，再重新雙擊啟動器。
 
-兩組都用 17,408 tokens 上下文，輸入、對話歷史、工具說明和輸出共用。速度來自 llama.cpp 原生測題，未包含 Claude Code 或網頁操作時間。兩種數字分別衡量讀和寫。詳見[模型頁、完整測試和手動啟動指令](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF)。
+| 介面 | 在哪裡輸入問題 | 怎麼停止並釋放記憶體 |
+|---|---|---|
+| 瀏覽器 | 自動開啟的聊天頁。沒開啟時，複製黑色視窗裡這次的 `http://127.0.0.1:…` 網址到瀏覽器。 | 回黑色視窗按 Enter。只關網頁，模型仍會運行。 |
+| Claude Code | 終端的對話輸入列 | 輸入 `/exit` 並按 Enter。 |
 
-## 第一次啟動會做什麼？
+## 卡在哪一步？
 
-- 先用 SHA-256 核對模型。讀完整個大檔可能要幾分鐘，之後以路徑、大小和最後修改時間辨識是否需要重新驗證。
-- 從 [llama.cpp b13385](https://github.com/ggml-org/llama.cpp/releases/tag/b13385) 下載兩個官方 Windows CUDA 12.4 ZIP（合計約 782 MB）。Claude Code 模式另從 [Hugging Face 固定版本](https://huggingface.co/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic/tree/957ef262b83d3512d6b193741c1046c667105d21/tokenizer-compat) 下載聊天範本並關閉思考。下載檔均有固定 SHA-256，校驗通過才使用。
-- 檔案、上次選擇的模型位置和伺服器日誌保存在 `%LOCALAPPDATA%\AstraTW-Launcher`。啟動器不需要 GitHub 或 Hugging Face 權杖。請勿公開未檢查的日誌。
-- llama-server 只監聽 127.0.0.1 的動態連接埠。瀏覽器模式不設密碼，請只在信任的電腦使用。Claude Code 模式使用臨時本機金鑰，以 `--bare --strict-mcp-config` 啟動，設定只存在這次啟動的程序內。不會改寫其他 Claude 視窗的預設服務。模型推論在本機進行，外部工具與 Claude Code 自身仍可能使用網路。
+| 看到的情況 | 可以怎麼做 |
+|---|---|
+| 找不到 `Astra.ps1` | 確認已「全部解壓縮」，從解壓後的資料夾開啟。 |
+| Windows 禁止執行腳本 | 這是未簽署的腳本。請保留安全設定，改用 [Hugging Face 的 Windows 手動啟動說明](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF#windows-手動啟動) 或請管理員審核。 |
+| 找不到 `claude.exe` | 重新啟動，第一題選 **2**。若要用 Claude Code，請確認新終端能執行 `claude.exe --version`。只有 npm 的 `claude.cmd` 無法供此版使用。 |
+| 模型大小或 SHA-256 不符 | 先等下載完成，確認選的是表格中的 Q4_K_M 檔。其他同名衍生版本無法通過校驗。 |
+| 引擎下載中斷 | 檢查網路和磁碟空間後重開，啟動器會嘗試續傳。若伺服器拒絕續傳，關閉啟動器，在下方快取資料夾中只移除對應的 `.partial` 暫存檔再試。 |
+| 載入失敗或顯存不足 | 關閉遊戲和其他模型，一次只開一個啟動器。若曾強制關閉視窗，請先確認對應的 `llama-server` 已退出。也能到模型頁改用手動省顯存設定 `eco`。 |
 
-## 遇到問題
+在檔案總管網址列貼上 `%LOCALAPPDATA%\AstraTW-Launcher` 可找到快取和 `server.log`。若要[回報問題](https://github.com/lucifiel0121/Astra-TW-Launcher/issues)，請附顯卡、記憶體、選項與錯誤訊息，先遮住私人路徑、對話及金鑰。
 
-- 若 Windows 或組織原則禁止執行未簽署的腳本，請勿關閉安全防護。可以改用模型頁的手動指令，或請管理員審核。下載 ZIP 若直接在壓縮檔內雙擊也可能找不到腳本。
-- 如果下載中斷，檢查磁碟空間和連線後重開，啟動器會嘗試續傳。如果伺服器拒絕續傳，可在快取目錄移除未完成的 .partial 檔後重試。若顯存不足，關閉其他模型或遊戲，或改用模型頁較小批次的省顯存設定。一次開一個啟動器。
-- 若出現找不到 claude.exe，請先確認能在新的終端執行 claude.exe --version。僅有 npm 的 claude.cmd 不適用這個版本。
-- 進階測試可在解壓縮資料夾開啟 PowerShell，執行下列命令。Claude 測試會送出一個算術問題，預期回覆 84，隨後停止服務。Browser 測試只檢查伺服器是否就緒。
+## 實測結果與進階說明
+
+| 啟動器用途 | 實測結果 | 全機顯存峰值 |
+|---|---|---|
+| 長文件 | 讀入 16,676 tokens 約 **7.79 秒** | 8.94–8.99 GiB |
+| JSON | 每秒生成 **132–134 tokens**，複測 200 筆全部符合題目 | 9.81–9.93 GiB |
+
+Token 是模型處理文字的片段。第一列量的是讀入時間，第二列量的是寫出速度。數據來自 llama.cpp 測題，未包含啟動或工具操作時間。想看繁中散文、其他推論設定或重製步驟，請看 [Hugging Face 完整模型說明](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF)。其中 `eco` 和 `fast` 是額外的手動設定，啟動器選單只有上面兩組。
+
+<details>
+<summary>本機連線、下載來源與隱私</summary>
+
+- 啟動器依序尋找同資料夾、上次選擇的位置和使用者的 Downloads 資料夾。第一次用 SHA-256 核對模型，日後依路徑、大小和修改時間決定是否重驗。
+- 啟動器使用 Windows PowerShell 5.1 和系統的 curl.exe，從 [llama.cpp b13385](https://github.com/ggml-org/llama.cpp/releases/tag/b13385) 取得引擎及 CUDA 執行檔。Claude Code 模式另下載[固定版本的聊天範本](https://huggingface.co/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic/tree/957ef262b83d3512d6b193741c1046c667105d21/tokenizer-compat)並關閉思考。下載檔通過 SHA-256 校驗後才使用。
+- 模型推論在本機執行。伺服器只監聽 127.0.0.1，連接埠每次可能不同。瀏覽器模式沒有密碼，請只在信任的電腦上使用。
+- Claude Code 模式使用臨時本機金鑰和 `--bare --strict-mcp-config`。啟動器不改寫其他 Claude 視窗的設定，也不需要 GitHub 或 Hugging Face 權杖。Claude Code 本身及外部工具仍可能連網。
+
+</details>
+
+<details>
+<summary>推論參數與 PowerShell 自我測試</summary>
+
+測試使用 Claude Code 2.1.212。兩組的上下文都是 17,408 tokens，由輸入、歷史訊息、工具說明和回答共用。
+
+| 用途 | 專家快取 | 批次 / 微批次 | 多字預測上限 |
+|---|---:|---:|---:|
+| 長文件 | 3 GiB | 8192 / 8192 | 關閉 |
+| JSON | 5 GiB | 2048 / 512 | 3 |
+
+在解壓縮資料夾開啟 PowerShell，擇一執行。第一條會透過 Claude Code 問算術題，預期得到 84。第二條只檢查伺服器是否就緒。測試後服務會停止。
 
 ~~~powershell
 .\Start-Astra.cmd -Check -Client Claude -Preset Long
 .\Start-Astra.cmd -Check -Client Browser -Preset JSON
 ~~~
 
+</details>
+
 ## 來源與授權
 
-本專案為非官方社群啟動器，採 Apache-2.0。未打包權重、第三方引擎、Claude Code 或憑證，各自遵循其原授權及使用條款。感謝 [chang416 的 Astra 配方](https://github.com/chang416/Qwen4-Max-Astra)、[llama.cpp](https://github.com/ggml-org/llama.cpp) 與所有上游貢獻者。
+本專案為非官方社群啟動器，採 [Apache-2.0](LICENSE)。模型權重、第三方引擎與 Claude Code 需分別取得，各自遵循原授權及使用條款。感謝 [chang416 的 Astra 配方](https://github.com/chang416/Qwen4-Max-Astra)、[llama.cpp](https://github.com/ggml-org/llama.cpp) 與所有上游貢獻者。
