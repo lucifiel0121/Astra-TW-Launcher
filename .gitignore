@@ -1,0 +1,7 @@
+*.zip
+*.gguf
+*.log
+*.tmp
+*.exe
+*.dll
+.env*
