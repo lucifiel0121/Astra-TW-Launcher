@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param([string]$ModelPath,[ValidateSet('Claude','Browser')][string]$Client,
-    [ValidateSet('Long','JSON')][string]$Preset,[switch]$Check)
+    [ValidateSet('Long','JSON','Balanced','Lite','FastJSON')][string]$Preset,[switch]$Check)
 $ErrorActionPreference='Stop'
 $root=Join-Path $env:LOCALAPPDATA 'AstraTW-Launcher'
 $bin=Join-Path $root 'b13385'
@@ -82,16 +82,19 @@ function Find-AstraModel {
 try {
     Add-Type -AssemblyName System.Windows.Forms
     [void][IO.Directory]::CreateDirectory($root)
-    Write-Host 'Astra TW v2 | Windows x64 · NVIDIA'
+    Write-Host 'Astra TW v2 | Launcher v1.1.0 | Windows x64 · NVIDIA'
     if (!$Client) {
         $choice=Read-Host '1 Claude Code 本機版（預設）  2 瀏覽器聊天'
         if ($choice -notin @('','1','2')) {throw '請選 1 或 2'}
         $Client=if ($choice -eq '2') {'Browser'} else {'Claude'}
     }
     if (!$Preset) {
-        $choice=Read-Host '1 長文件（預設）  2 JSON 結構化輸出'
-        if ($choice -notin @('','1','2')) {throw '請選 1 或 2'}
-        $Preset=if ($choice -eq '2') {'JSON'} else {'Long'}
+        Write-Host '1 長文件（原預設）  2 JSON（原設定）'
+        Write-Host '3 長文平衡（推薦）  4 長文省顯存  5 JSON 加速（實驗，全機曾用 11.25 GiB）'
+        $choice=Read-Host '請選 1 至 5，直接按 Enter 選 1'
+        if ($choice -eq '') {$choice='1'}
+        if ($choice -notmatch '^[1-5]$') {throw '請選 1 至 5'}
+        $Preset=@('Long','JSON','Balanced','Lite','FastJSON')[([int]$choice - 1)]
     }
     if ($Client -eq 'Claude') {
         $cli=(Get-Command claude.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
@@ -115,8 +118,14 @@ try {
     $listener.Stop()
     $url="http://127.0.0.1:$port"
     $opts=@('-m',('"'+$model+'"'),'--alias','Astra-TW-v2','--host','127.0.0.1','--port',$port,'--cors-origins','localhost','-c',17408,'-np',1,'-ngl',99,'--n-cpu-moe',40,'-ot','per_layer_token_embd=CPU','--jinja','-t',8,'--reasoning','off','--load-mode','none')
-    if ($Preset -eq 'JSON') {$opts+=@('--moe-cache-mib',5120,'-b',2048,'-ub',512,'--spec-type','draft-mtp','--spec-draft-n-max',3)}
-    else {$opts+=@('--moe-cache-mib',3072,'-b',8192,'-ub',8192)}
+    Write-Host "Preset: $Preset"
+    switch ($Preset) {
+        'Long'     {$opts+=@('--moe-cache-mib',3072,'-b',8192,'-ub',8192)}
+        'JSON'     {$opts+=@('--moe-cache-mib',5120,'-b',2048,'-ub',512,'--spec-type','draft-mtp','--spec-draft-n-max',3)}
+        'Balanced' {$opts+=@('--moe-cache-mib',1536,'-b',17408,'-ub',17408)}
+        'Lite'     {$opts+=@('--moe-cache-mib',512,'-b',17408,'-ub',17408)}
+        'FastJSON' {$opts+=@('--moe-cache-mib',7168,'-b',2048,'-ub',128,'--spec-type','draft-mtp','--spec-draft-n-max',6)}
+    }
     foreach ($key in [Environment]::GetEnvironmentVariables().Keys) {
         if ($key -match '^(LLAMA_|ANTHROPIC_|CLAUDE_CODE_USE_|CLAUDE_CODE_OAUTH_TOKEN$)') {[Environment]::SetEnvironmentVariable($key,$null,'Process')}
     }
