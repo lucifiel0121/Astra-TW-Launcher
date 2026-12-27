@@ -1,8 +1,10 @@
 # Astra TW Launcher｜在 Windows 上跑繁中 AI
 
+**繁體中文** · [English guide](README.en.md) · [Download Windows ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip)
+
 用瀏覽器或 Claude Code 在自己的電腦上執行 **Qwen4 Max Astra TW v2**。這是純文字模型，可以聊天、寫作、摘要和整理資料。啟動器會準備推論引擎，不用安裝 Python 或手動貼指令。
 
-**[啟動器 v1.1.0 下載與更新說明](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.1.0)**　已有模型只要下載新版 `Astra-TW-Windows.zip`，解壓到新資料夾後雙擊 `Start-Astra.cmd`。不用重抓 36 GB 模型。舊版不會自動更新。
+**[啟動器 v1.1.1 下載與更新說明](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.1.1)**　已有模型只要下載新版 `Astra-TW-Windows.zip`，解壓到新資料夾後雙擊 `Start-Astra.cmd`。不用重抓 36 GB 模型。舊版不會自動更新。
 
 ## 建議參數與實測對照（Best practices）
 
