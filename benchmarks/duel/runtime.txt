@@ -1,0 +1,7 @@
+載入 / Loading: cache 1024 MiB, microbatch 17408
+顯存壓力，降低配置 / VRAM pressure, stepping down
+載入 / Loading: cache 512 MiB, microbatch 8192
+載入 / Loading: cache 512 MiB, microbatch 17408
+載入 / Loading: cache 1024 MiB, microbatch 17408
+載入 / Loading: cache 1536 MiB, microbatch 17408
+閒置，已釋放模型 / Idle, model unloaded

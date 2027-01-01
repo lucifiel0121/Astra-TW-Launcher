@@ -1,0 +1,26 @@
+1 pictures, 8 s: light_0_others
+2 pictures, 9 s: light_0_key
+3 pictures, 11 s: light_0_sky
+4 pictures, 11 s: light_0_torches
+5 pictures, 12 s: light_1_others
+6 pictures, 13 s: light_1_key
+7 pictures, 14 s: light_1_sky
+8 pictures, 14 s: light_1_torches
+9 pictures, 15 s: light_2_others
+10 pictures, 16 s: light_2_key
+11 pictures, 17 s: light_2_sky
+12 pictures, 17 s: light_2_torches
+13 pictures, 20 s: things_0-1_rest
+14 pictures, 22 s: things_0-1_form
+15 pictures, 25 s: ground_rest
+16 pictures, 25 s: ground_form
+17 pictures, 25 s: ground_place
+18 pictures, 25 s: ground_key
+19 pictures, 26 s: ground_sky
+20 pictures, 26 s: ground_torches
+21 pictures, 26 s: all_rest
+22 pictures, 26 s: all_key
+23 pictures, 26 s: all_sky
+24 pictures, 26 s: all_torches
+25 pictures, 29 s: mirror
+{"status": "ok", "outputDir": "work/duel/layers", "renders": 25, "things": 2, "lamps": ["key", "sky", "torches"], "bytes": 1134092, "figureLightMiss": 0.115, "seconds": 32}
