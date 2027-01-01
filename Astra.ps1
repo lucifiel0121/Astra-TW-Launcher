@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param([string]$ModelPath,[ValidateSet('Claude','Browser')][string]$Client,
-    [ValidateSet('Long','JSON','Balanced','Lite','FastJSON')][string]$Preset,[switch]$Check)
+    [ValidateSet('Long','JSON','Balanced','Lite','FastJSON')][string]$Preset,[switch]$Check,[switch]$LibraryOnly)
 $ErrorActionPreference='Stop'
 $root=Join-Path $env:LOCALAPPDATA 'AstraTW-Launcher'
 $bin=Join-Path $root 'b13385'
@@ -79,10 +79,11 @@ function Find-AstraModel {
     return $item.FullName
 }
 
+if ($LibraryOnly) {return}
 try {
     Add-Type -AssemblyName System.Windows.Forms
     [void][IO.Directory]::CreateDirectory($root)
-    Write-Host 'Astra TW v2 | Launcher v1.1.1 | Windows x64 · NVIDIA'
+    Write-Host 'Astra TW v2 | Launcher v1.2.0 | Windows x64 · NVIDIA'
     if (!$Client) {
         $choice=Read-Host '1 Claude Code 本機版（預設）  2 瀏覽器聊天 / 1 Local Claude Code (default)  2 Browser chat'
         if ($choice -notin @('','1','2')) {throw '請選 1 或 2 / Choose 1 or 2.'}

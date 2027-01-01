@@ -2,11 +2,27 @@
 
 [繁體中文](README.md) · **English**
 
-**[Download model (36.08 GB)](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF/resolve/main/Astra-TW-v2-Q4_K_M.gguf)** · **[Download Windows launcher](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip)** · [Release notes and ZIP checksum](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.1.1)
+**[Download model (36.08 GB)](https://huggingface.co/ashe-li/Qwen4-Max-Astra-TW-v2-Q4_K_M-GGUF/resolve/main/Astra-TW-v2-Q4_K_M.gguf)** · **[Download Windows launcher](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip)** · [Release notes and ZIP checksum](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.2.0)
 
-Run a text-only model locally on Windows with a browser or Claude Code. This community build uses the Astra v2 recipe and Q4_K_M quantization. **Already have the GGUF?** Download only the new ZIP. Extract it to a fresh folder. The launcher does not update itself. Version 1.1.1 adds English alongside Traditional Chinese and keeps the same weights and presets.
+Run Astra locally on Windows with a browser or Claude Code. This community build uses the Astra v2 recipe and Q4_K_M quantization. **Already have the GGUF?** Download only the new ZIP. Extract it to a fresh folder. The launcher does not update itself. Version 1.2.0 keeps the same weights and five original presets.
 
-## Which preset should I use?
+## v1.2.0 · Choose a launch file
+
+**Keep your GGUF.** Extract the entire [Windows ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip) and double-click one file.
+
+| File | Use |
+|---|---|
+| `Start-Vision.cmd` | Browser chat with images. On first use the launcher downloads and verifies a separate 903 MB BF16 projector. Attach a PNG or JPEG and ask a question. |
+| `Start-Live.cmd` | Adaptive text chat in the browser without the projector. |
+| `Start-Astra.cmd` | Original five fixed presets for Claude Code or browser chat. |
+
+Live and Vision are experimental. Use a single NVIDIA GPU with at least 40 GiB available system RAM and 7.75 GiB free VRAM at default settings. All 40 routed expert layers use host RAM. Vision encoding runs on CPU. The controller serializes requests and resizes the expert cache between requests by reloading the backend at a stable local URL. It targets 2 GiB of headroom. Engine caches reset on reload. After five minutes without requests the model unloads until the next request. Keep chat history on the client. Press Enter in the terminal to stop.
+
+**Scope**　Both synthetic images passed code, shape, color and order checks ignoring case. One output changed capitalization. Complex documents, PDF input and Claude Code image handling remain unverified. Use only on a trusted computer. [Images, results and limitations](https://github.com/lucifiel0121/Astra-TW-Launcher/tree/v1.2.0/benchmarks/live)
+
+**Credits**　[anerjy’s setup script](https://huggingface.co/anerjy/Swift-Qwen4-35B-A3B-Heretic-IQ3_S-GGUF/blob/8b58b76f1a18638c7f99680022b096996e3e8766/setup.sh) inspired the memory tiers and projector pairing. Their [memory patch](https://huggingface.co/anerjy/Swift-Qwen4-35B-A3B-Heretic-IQ3_S-GGUF/blob/8b58b76f1a18638c7f99680022b096996e3e8766/engine/splash-1.9.2-m1-swiftm1.2.patch) builds on [paperniuk’s Splash](https://github.com/paperniuk/splash). The projector is distributed by [ukisai](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GGUF/blob/660ec6cb76afef682697c24d03c331ee2d9c0d05/mmproj-BF16.gguf). We use [chang416’s Astra recipe](https://github.com/chang416/Qwen4-Max-Astra) and [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/b13385). Our Windows controller and tests are independent. We do not distribute Splash or anerjy’s quantized weights.
+
+## Which preset should I use in Start-Astra.cmd?
 
 For a first chat, double-click `Start-Astra.cmd`, choose **2** for the browser and **3** for balanced document Q&A. Choose **4** instead if other apps need GPU memory. Pressing Enter at both prompts selects local Claude Code and preset 1.
 

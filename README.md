@@ -2,11 +2,27 @@
 
 **繁體中文** · [English guide](README.en.md) · [Download Windows ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip)
 
-用瀏覽器或 Claude Code 在自己的電腦上執行 **Qwen4 Max Astra TW v2**。這是純文字模型，可以聊天、寫作、摘要和整理資料。啟動器會準備推論引擎，不用安裝 Python 或手動貼指令。
+用瀏覽器或 Claude Code 在自己的電腦上執行 **Qwen4 Max Astra TW v2**。原啟動方式支援文字，可以聊天、寫作、摘要和整理資料。啟動器會準備推論引擎，不用安裝 Python 或手動貼指令。
 
-**[啟動器 v1.1.1 下載與更新說明](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.1.1)**　已有模型只要下載新版 `Astra-TW-Windows.zip`，解壓到新資料夾後雙擊 `Start-Astra.cmd`。不用重抓 36 GB 模型。舊版不會自動更新。
+**[啟動器 v1.2.0 下載與更新說明](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/tag/v1.2.0)**　已有模型只要下載新版 `Astra-TW-Windows.zip`，解壓到新資料夾後依用途選擇啟動檔。不用重抓 36 GB 模型。舊版不會自動更新。
 
-## 建議參數與實測對照（Best practices）
+## v1.2.0 · 先選啟動方式
+
+ [下載 ZIP](https://github.com/lucifiel0121/Astra-TW-Launcher/releases/latest/download/Astra-TW-Windows.zip) 後全部解壓，雙擊其中一個檔案。
+
+| 啟動檔 | 用途 |
+|---|---|
+| `Start-Vision.cmd` | 看圖與文字問答。首次另下載並核對約 903 MB 的 BF16 視覺模組。開啟聊天頁後附上 PNG 或 JPEG 再提問。 |
+| `Start-Live.cmd` | 動態顯存的純文字瀏覽器模式，免下載視覺檔。 |
+| `Start-Astra.cmd` | 原本的 Claude Code 或瀏覽器五組固定設定。 |
+
+新模式為單張 NVIDIA 顯卡的實驗功能，啟動前至少要有 40 GiB 可用 RAM，預設至少 7.75 GiB 可用顯存。以主記憶體存放 40 層專家，視覺編碼也交給 CPU。每次只服務一個請求，空檔依剩餘顯存調整快取，目標保留 2 GiB。切換時重載後端，網址維持不變，推論快取會清空。閒置約五分鐘釋放模型，下次請求需重新載入。請保留聊天歷史，按終端機 Enter 停止。
+
+**測試範圍**　兩張合成圖的代碼、形狀、顏色與順序都辨識成功，其中一次英文大小寫不同。尚未驗證複雜文件、PDF 或 Claude Code 看圖。僅限信任的本機使用。[測試圖片、數據與限制](https://github.com/lucifiel0121/Astra-TW-Launcher/tree/v1.2.0/benchmarks/live)
+
+**來源與貢獻**　[anerjy 的整合腳本](https://huggingface.co/anerjy/Swift-Qwen4-35B-A3B-Heretic-IQ3_S-GGUF/blob/8b58b76f1a18638c7f99680022b096996e3e8766/setup.sh)提供記憶體分級和視覺模組搭配的參考。其 [記憶體修改](https://huggingface.co/anerjy/Swift-Qwen4-35B-A3B-Heretic-IQ3_S-GGUF/blob/8b58b76f1a18638c7f99680022b096996e3e8766/engine/splash-1.9.2-m1-swiftm1.2.patch)基於 [paperniuk 的 Splash](https://github.com/paperniuk/splash)。視覺檔來自 [ukisai 的 GGUF 倉庫](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GGUF/blob/660ec6cb76afef682697c24d03c331ee2d9c0d05/mmproj-BF16.gguf)。本專案沿用 [chang416 的 Astra 配方](https://github.com/chang416/Qwen4-Max-Astra)和 [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/b13385)，自行實作 Windows 調度與測試，未打包 Splash 或 anerjy 的量化權重。
+
+## Start-Astra.cmd 固定設定與實測對照（Best practices）
 
 **第二題選 3 做長文問答，想留顯存給瀏覽器就選 4。** 選 1、2 可沿用舊版設定。產生大量規律 JSON 才考慮 5，12 GB 顯卡可能只剩不到 1 GiB 可用。
 
