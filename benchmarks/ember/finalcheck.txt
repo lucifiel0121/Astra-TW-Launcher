@@ -1,0 +1,1 @@
+Observe this screenshot directly. Return JSON only: enemy_species (one English word), enemy_side (left/right), human_count (integer), archer_cloak (primary color), sun_side (left/right), action_count (bottom buttons integer). Additionally return one short Traditional Chinese sentence under 'review' naming one visible readability or layout problem to fix.

@@ -1,0 +1,11 @@
+```json
+{
+  "enemy_species": "dragon",
+  "enemy_side": "left",
+  "human_count": 2,
+  "archer_cloak": "purple",
+  "sun_side": "right",
+  "action_count": 3,
+  "review": "底部左側的黃色說明文字與深色背景對比度不足，字體略顯模糊難以閱讀。"
+}
+```

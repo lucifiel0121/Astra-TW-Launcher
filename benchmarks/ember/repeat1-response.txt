@@ -1,0 +1,11 @@
+```json
+{
+  "enemy_species": "dragon",
+  "enemy_side": "left",
+  "human_count": 2,
+  "archer_cloak": "purple",
+  "sun_side": "right",
+  "action_count": 3,
+  "review": "頂部中央的任務狀態列文字過小且與背景天空對比度不足，建議增加底框或加大字級。"
+}
+```

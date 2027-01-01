@@ -1,0 +1,10 @@
+```json
+{
+  "hero_count": 2,
+  "enemy_count": 1,
+  "hero_side": "right",
+  "enemy_side": "left",
+  "walkable_color": "green",
+  "approach_count": 1
+}
+```

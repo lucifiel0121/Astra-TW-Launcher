@@ -1,0 +1,1 @@
+Analyse the attached game stage guide. Return only JSON with keys hero_count, enemy_count, hero_side, enemy_side, walkable_color, approach_count. Sides left/right in English.
